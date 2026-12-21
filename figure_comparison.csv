@@ -1,0 +1,7 @@
+panel,title,bars_plotted,table6_values,bars_within_2px,read_accuracy,mean_bar_minus_table,min_bar_minus_table,max_bar_minus_table,corr_with_draws,draws
+9a,Temperature mean (°C),15,15,7,±0.153,+0.22,-0.33,+0.68,,
+9b,Humidity mean (%),15,15,0,±0.299,-3.19,-3.88,-1.75,,
+9c,Dust mean (mg/m3),14,15,7,±0.067,+0.07,-0.65,+0.64,,
+9d,Ammonia mean (PPM),15,15,8,±0.034,-0.07,-0.28,+0.21,,
+9e,Methane mean (PPM),14,0,,±0.031,,,,0.9998,60-74
+9f,Light mean (lux),15,0,,±0.272,,,,0.9992,75-89
