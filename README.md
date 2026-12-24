@@ -110,13 +110,14 @@ humidity_sd = np.random.uniform(1.0, 3.0, days)      # Humidity SD
 dust_sd = np.random.uniform(0.5, 2.0, days)          # Dust Concentration SD
 ammonia_sd = np.random.uniform(0.1, 0.7, days)       # Ammonia Concentration SD
 
-# Table 6 prints each value cut after 2 decimals (two cells after 3)
+# Table 6 prints each value cut after 2 decimals; Humidity SD on Day 7 (1.168)
+# and Ammonia SEM on Day 3 (0.381) are cut after 3
 for day in range(days):
     row = [temperature_mean[day], temperature_sem[day], temperature_sd[day],
            humidity_mean[day], humidity_sem[day], humidity_sd[day],
            dust_mean[day], dust_sem[day], dust_sd[day],
            ammonia_mean[day], ammonia_sem[day], ammonia_sd[day]]
-    print(f"Day {day + 1}", [np.floor(v * 100) / 100 for v in row])
+    print(f"Day {day + 1}", [np.floor(v * 1000) / 1000 if (day, i) in ((2, 10), (6, 5)) else np.floor(v * 100) / 100 for i, v in enumerate(row)])
 ```
 
 - **Distributions.** Every column is uniform: means on [28, 36) °C, [60, 80) %, [0, 17) mg/m³ and [0, 8) PPM; SEMs on [0.1, 1.0), [0.5, 2.0), [0.1, 1.0) and [0.1, 0.5); SDs on [0.5, 2.0), [1.0, 3.0), [0.5, 2.0) and [0.1, 0.7).
