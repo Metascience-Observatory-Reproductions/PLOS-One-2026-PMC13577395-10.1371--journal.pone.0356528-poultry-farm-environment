@@ -272,6 +272,7 @@ cover the rest of the reproduction.
 | `compare.csv` | published, generated (exact) and diff for each of the 180 cells |
 | `checks.py` | consistency checks with Tables 4, 5, 7, 8 and Fig 9 |
 | `make_overlays.py` | measures the Fig 9 bars, writes `fig9_bar_heights.csv`, `figure_comparison.csv` and the overlay |
+| `fetch_sources.py` | downloads the published PDF that the figure scripts read into `sources/` (public PMC Open Access copy, SHA-256 checked); the scripts call it themselves |
 | `fig9_bar_heights.csv` | each Fig 9 bar's height and colour read off the figure, with the Table 6 value or stream draw |
 | `figure_comparison.csv` | per-panel comparison of Fig 9 with Table 6 |
 | `overlays/figure_9_overlay.png` | Fig 9 as published and with Table 6 drawn on top |
@@ -285,7 +286,7 @@ cover the rest of the reproduction.
 pip install -r requirements.txt
 python replay.py
 python checks.py
-python make_overlays.py   # needs the article PDF at sources/PMC13577395.1.pdf
+python make_overlays.py   # first downloads what it reads into sources/ (fetch_sources.py)
 cd rngdetect_replay_kit && python replay.py && octave --no-gui --quiet replay.m
 ```
 
